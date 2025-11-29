@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ari Mustopa | Webs profile</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. RESET & VARIABEL (GAMING THEME)
+           ========================================= */
+        :root {
+            --bg-color: #020205; /* Hitam sangat pekat */
+            --text-color: #e0faff;
+            /* Warna Biru Muda Neon */
+            --neon-blue: #00f3ff;
+            --neon-dark: #0088ff;
+            --blue-gradient: linear-gradient(90deg, #00f3ff, #0066ff);
+            
+            --glass-bg: rgba(0, 20, 40, 0.4); /* Kaca agak biru gelap */
+            --glass-border: 1px solid rgba(0, 243, 255, 0.2);
+            --glass-blur: blur(12px);
+            
+            --glow-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif; /* Font kotak & techy */
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* Scrollbar Kustom biar keren */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-dark);
+            border-radius: 4px;
+        }
+
+        /* =========================================
+           2. BACKGROUND LUAR ANGKASA
+           ========================================= */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            background: radial-gradient(ellipse at bottom, #0b1026 0%, #000000 100%);
+        }
+
+        .stars, .stars2 {
+            background: transparent;
+            position: absolute;
+            top: 0;
+            left: 0; 
+        }
+        
+        /* Animasi bintang bergerak ke atas */
+        @keyframes animStar {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-2000px); }
+        }
+
+        /* Bintang diatur lewat JS di bawah, css ini untuk base-nya */
+        .stars { width: 2px; height: 2px; animation: animStar 100s linear infinite; }
+        .stars2 { width: 3px; height: 3px; animation: animStar 150s linear infinite; }
+
+        /* =========================================
+           3. NAVIGASI (HUD STYLE)
+           ========================================= */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(2, 2, 5, 0.7);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.7);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px var(--neon-blue);
+        }
+
+        /* Indikator hover garis bawah */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--neon-blue);
+            bottom: -5px;
+            left: 0;
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* =========================================
+           4. HERO SECTION
+           ========================================= */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Efek Glitch pada teks besar */
+        .hero-content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 900;
+            background: var(--blue-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(0, 243, 255, 0.3));
+        }
+
+        .hero-content h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .btn-neon {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        .btn-neon::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: var(--neon-blue);
+            transition: 0.3s;
+            z-index: -1;
+        }
+
+        .btn-neon:hover {
+            color: #000;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.6);
+        }
+        
+        .btn-neon:hover::before {
+            left: 0;
+        }
+
+        /* =========================================
+           5. PORTFOLIO SECTION
+           ========================================= */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 70px;
+            text-transform: uppercase;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Dekorasi garis di samping judul */
+        .section-title::before, .section-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 50px;
+            height: 3px;
+            background: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+        .section-title::before { left: -70px; }
+        .section-title::after { right: -70px; }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: var(--glass-border);
+            border-radius: 8px; /* Sudut lebih tajam ala gaming */
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+            position: relative;
+        }
+
+        /* Overlay saat hover */
+        .card-img::after {
+            content: '';
+            position: absolute;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0, 243, 255, 0.1);
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .card:hover .card-img::after { opacity: 1; }
+
+        .card-content {
+            padding: 25px;
+            position: relative;
+        }
+
+        .card-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .card-content p {
+            font-size: 1rem;
+            color: #b0c4de;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .card-link {
+            display: inline-block;
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            border: 1px solid var(--neon-blue);
+            padding: 8px 20px;
+            transition: 0.3s;
+        }
+
+        .card-link:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        /* =========================================
+           6. FOOTER
+           ========================================= */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: var(--glass-border);
+            color: #557;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.8);
+        }
+        
+        footer span { color: var(--neon-blue); }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .section-title::before, .section-title::after { display: none; }
+            nav { justify-content: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container">
+        <div class="stars"></div>
+        <div class="stars2"></div>
+    </div>
+
+    <nav>
+        <div class="logo">Ari<span style="color:#fff">Mustopa</span></div>
+        <ul class="nav-links">
+            <li><a href="#hero">Base</a></li>
+            <li><a href="#portfolio">Missions</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="hero" class="hero">
+        <div class="hero-content">
+            <h2>Selamat Datang Di</h2>
+            <h1>RiizDevzy<br>Official</h1>
+            <p style="color: #8faab9; margin-bottom: 40px;">Membangun Website Futuristik & Belanja Online</p>
+            <a href="#portfolio" class="btn-neon">Start Game</a>
+        </div>
+    </header>
+
+    <section id="portfolio">
+        <h2 class="section-title">Tentang Saya</h2>
+        
+        <div class="portfolio-grid">
+            
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://files.catbox.moe/i3bx7e.jpg');"></div>
+                
+                <div class="card-content">
+                    <h3>Sedikit Biodata</h3>
+                    <p>Nama Asli Ari Mustopa, Biasa Di Panggil Nengok :v, Lahir Pada Tanggal 18 November 2006, Kelahiran Suku Jawa, Tinggal Di Sumatera Selatan.</p>
+                    <a href="#" class="card-link">View Data</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://files.catbox.moe/addyfb.jpg');"></div>
+                
+                <div class="card-content">
+                    <h3>Sedikit Pengetahuan</h3>
+                    <p>Selama 5 Tahun Saya Bergabung Didalam Pelatihan/Pembelajaran Bahasa Pemprograman. Seperti Membangun Website, Ataupun Membuat Software/Aplikasi Hacking, Sampai Mendapatkan Penghargaan Berupa Mendali/Piagam Penghargaan. </p>
+                    <a href="#" class="card-link">View Data</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://files.catbox.moe/y9r9uk.jpg');"></div>
+                
+                <div class="card-content">
+                    <h3>Sedikit Pengalaman</h3>
+                    <p>Selepas Mendapatkan Penghargaan, Saya Memutuskan untuk terjun lebih dalam dalam dunia Teknologi, dan bahasa pemprograman lainnya seperti css, python dan javascprit. Alhamdulillah Dilirik oleh Ketua Bahasa pemprograman dan mendapatkan Business Card.json sebagai tanda bahwa usaha saya tidak sia-sia selama 5 tahun itu.</p>
+                    <a href="#" class="card-link">View Data</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>Copyright &copy; 2025. Powered by <span>RiizDevz</span>.</p>
+    </footer>
+
+    <script>
+        function createStars(type, count) {
+            let shadow = "";
+            for (let i = 0; i < count; i++) {
+                let x = Math.floor(Math.random() * 100);
+                let y = Math.floor(Math.random() * 100);
+                shadow += `${x}vw ${y}vh #fff, `;
+            }
+            shadow = shadow.slice(0, -2);
+            let starElement = document.querySelector(type);
+            starElement.style.boxShadow = shadow;
+        }
+        createStars('.stars', 150);
+        createStars('.stars2', 80);
+    </script>
+</body>
+</html>
